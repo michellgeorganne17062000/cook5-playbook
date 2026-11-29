@@ -167,7 +167,14 @@ function favourites(){
     const s=STRATS.find(x=>x.id===id);return s&&lineupCard(s)}).filter(Boolean);
   return items.length?items.join(""):`<p class="empty">${t(UI.nofav)}</p>`;
 }
-function news(){return `<div class="box"><div class="rows">${NEWS.map(n=>`<div class="row"><span class="num" style="width:3.6em">${RU()?n[1]:n[0]}</span><span class="tx"><span>${fmt(n[2])}</span></span></div>`).join("")}</div></div>`}
+/* NEWS entries are added with unshift() from several files, so their order depends on script load order.
+   Sort by the date in the entry ("25 Nov"), newest first; entries with the same date keep their order.
+   Year: a month more than one month ahead of today belongs to the previous year (Dec entries seen in January). */
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function newsKey(n){const m=/^(\d{1,2}) (\w{3})/.exec(n[0]);if(!m||!(m[2] in MON))return 0;
+  const now=new Date(),mo=MON[m[2]],y=now.getFullYear()-(mo>now.getMonth()+1?1:0);return y*10000+mo*100+ +m[1]}
+function newsSorted(){return NEWS.map((n,i)=>[n,i]).sort((a,b)=>newsKey(b[0])-newsKey(a[0])||a[1]-b[1]).map(x=>x[0])}
+function news(){return `<div class="box"><div class="rows">${newsSorted().map(n=>`<div class="row"><span class="num" style="width:3.6em">${RU()?n[1]:n[0]}</span><span class="tx"><span>${fmt(n[2])}</span></span></div>`).join("")}</div></div>`}
 
 /* ---------- reviews (markdown from rv-*.js) ---------- */
 function mdParse(src){const L=src.split("\n"),out=[];let i=0;
