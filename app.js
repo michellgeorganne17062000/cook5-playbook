@@ -30,16 +30,16 @@ const DOCS={
  calls:{order:["cl-lang","cl-ours","cl-other"],
   h1:["Attack <b>Calls</b>","Коллы <b>атаки</b>"],
   sub:["[COOK5] · added 7 Nov 2026 · six call words + 16 named attack plays · source: R6 Basic Calls (generic playbook) · not tested by us yet","[COOK5] · добавлено 7 ноября 2026 · шесть слов-коллов + 16 именных розыгрышей атаки · источник: R6 Basic Calls (общий плейбук) · нами ещё не проверено"]},
- nh:{order:["plan","map","cc","basement","storage","kitchen","pro","bans","practice"],
+ nh:{
   h1:["Nighthaven Labs <b>Playbook</b>","Nighthaven Labs <b>Плейбук</b>"],
   sub:["D8 · updated 30 Oct 2026 · sources: Mint setup video, basement attack video, Nighthaven attack video, W7M pro review, r6tv pro data","D8 · обновлено 30 октября 2026 · источники: видео с сетапами Mint, видео атаки подвала, видео атаки Nighthaven, разбор W7M, про-статистика r6tv"]},
- cal:{order:["c-plan","c-base","c-bj","c-bet","c-2f"],
+ cal:{
   h1:["Calypso Casino <b>Playbook</b>","Calypso Casino <b>Плейбук</b>"],
   sub:["[COOK5] · updated 7 Nov 2026 · defence setups for all 4 sites · source: Mint's Calypso defence guide + his top-down screenshots","[COOK5] · обновлено 7 ноября 2026 · сетапы защиты на все 4 точки · источник: гайд Mint по защите Calypso + его скриншоты сверху"]},
- villa:{order:["v-plan","v-ag"],
+ villa:{
   h1:["Villa <b>Playbook</b>","Villa <b>Плейбук</b>"],
   sub:["[COOK5] · added 7 Nov 2026 · 2F Aviator / Games defence + strat board · source: setup drawing from a Discord channel · untested","[COOK5] · добавлено 7 ноября 2026 · защита 2F Aviator / Games + страт-борд · источник: схема из Discord-канала · не проверено"]},
- kafe:{order:["k-plan","k-read","k-mine","k-kit","k-bar"],
+ kafe:{
   h1:["Kafe Dostoyevsky <b>Playbook</b>","Kafe Dostoyevsky <b>Плейбук</b>"],
   sub:["D8 · game plan and defence setups for all 4 sites · attack plan and strat boards to come","D8 · игровой план и сетапы защиты на все 4 точки · план атаки и страт-борды — позже"]}
 };
@@ -48,6 +48,10 @@ const TABL={"cl-lang":["Call words","Слова-коллы"],"cl-ours":["Our map
  "c-plan":["Overview","Обзор"],"c-base":["Basement","Подвал"],"c-bj":["Blackjack","Blackjack"],"c-bet":["Betting","Betting"],"c-2f":["2F","2F"],
  "v-plan":["Overview","Обзор"],"v-ag":["Aviator / Games","Aviator / Games"],
  "k-plan":["Overview","Обзор"],"k-read":["Reading","Reading"],"k-mine":["Mining","Mining"],"k-kit":["Kitchen","Kitchen"],"k-bar":["Bar","Bar"]};
+/* maps: order + numbers from maps.js (standard parts); a map without a DOCS entry gets a default header */
+Object.assign(TABL,TABL_X);
+MAPS.forEach(m=>{DOCS[m.id]=DOCS[m.id]||{h1:[m.name+" <b>Playbook</b>",m.name+" <b>Плейбук</b>"],sub:m.sub};DOCS[m.id].order=mapOrder(m.id)});
+const tabLabel=id=>{if(TABL[id])return t(TABL[id]);const s=SECTIONS.find(x=>x.id===id);return s?t(s.tab||s.title):id};
 const docOf=s=>s.group==="rules"?"rules":s.group==="calls"?"calls":s.map;
 const docHref=d=>d==="rules"?"#/r":d==="calls"?"#/c":"#/m/"+d;
 const docName=d=>d==="rules"?t(UI.g_rules):d==="calls"?t(UI.g_calls):MAPS.find(m=>m.id===d).name;
@@ -90,7 +94,7 @@ function secBody(s){
 function section(id){
   const s=SECTIONS.find(x=>x.id===id);if(!s)return home("ov");
   const d=docOf(s),D=DOCS[d],m=MAPS.find(x=>x.id===d);
-  const tabs=D.order.map(x=>["#/s/"+x,t(TABL[x]),x===id,"",favs.includes("s:"+x)]);
+  const tabs=D.order.map(x=>["#/s/"+x,tabLabel(x),x===id,"",favs.includes("s:"+x)]);
   const body=`<div class="head"><h2>${t(s.title)}</h2>${s.kind?`<span class="tag">${s.kind}</span>`:""}${s.strats?`<span class="tag a">${s.strats.split(",").length} ${t(UI.strats)}</span>`:""}${favBtn("s:"+id)}</div>${secBody(s)}`;
   return page({crumb:["#/","[COOK5]",m?t(UI.g_maps):""],h1:t(D.h1),sub:fmt(D.sub)+(m?` · <span>${t(m.rec)}</span>`:""),tabs,body});
 }
@@ -139,7 +143,7 @@ function homeRules(){const rs=SECTIONS.filter(s=>s.group==="rules");
   return `<p class="lead">${fmt(DOCS.rules.sub)}</p><div class="box"><div class="rows">${rs.map(s=>row("#/s/"+s.id,`<span class="num">${s.num}</span>`,t(s.title),t(TABL[s.id]),favs.includes("s:"+s.id)?'<span class="star">★</span>':"")).join("")}</div></div>`}
 function homeMaps(){
   return MAPS.map(m=>`<div class="box"><h3><span>${m.icon} ${m.name}</span><span class="tag d">${t(m.rec)}</span></h3><p class="note">${t(m.sub)}</p><div class="rows">${DOCS[m.id].order.map(id=>{const s=SECTIONS.find(x=>x.id===id);
-    return row("#/s/"+id,`<span class="num">${s.num}</span>`,t(s.title),[s.kind,s.strats?s.strats.split(",").length+" "+t(UI.strats):""].filter(Boolean).join(" · "),favs.includes("s:"+id)?'<span class="star">★</span>':"")}).join("")}</div></div>`).join("")+
+    return row("#/s/"+id,`<span class="num">${s.num}</span>`,t(s.title),[s.kind,s.strats?s.strats.split(",").length+" "+t(UI.strats):""].filter(Boolean).join(" · "),favs.includes("s:"+id)?'<span class="star">★</span>':"")}).join("")}</div>${mapMissing(m.id).length?`<p class="note missing">${t(["Not yet (no source in the docs)","Пока нет (нет источника в документах)"])}: ${mapMissing(m.id).map(p=>t(p[1])).join(" · ")}</p>`:""}</div>`).join("")+
    `<div class="box" style="border-style:dashed"><p class="note">➕ ${t(UI.soon)} — ${t(UI.soon2)}</p></div>`}
 const revRow=r=>row("#/v/"+r.id,`<span class="num">${r.date}</span>`,t(r.title),`<span class="${r.kind==="duo"?"ka":"kd"}">${r.kind==="duo"?t(UI.rev_duo):t(UI.rev_team)}</span> · ${esc(t(r.line))}`);
 function homeRev(){

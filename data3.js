@@ -28,7 +28,7 @@ Object.assign(KPOS,{
 });
 
 const CAL=[
-{id:"c-plan",map:"cal",icon:"🧭",num:"00",title:["Game plan & callouts","План и коллауты"],kind:"",blocks:[
+{id:"c-plan",map:"cal",icon:"🧭",num:"00",title:["Game plan","Игровой план"],kind:"",blocks:[
  {kpis:[["11/14",["our defence rounds (79%)","наши раунды защиты (79%)"]],["7/14",["our attack rounds","наши раунды атаки"]],["4–1",["games on Calypso","игр на Calypso"]]]},
  {p:["Our **best defence map**. We don't know yet which sites won those rounds, so none of these setups is tested by us. Two rounds on 30.10 were gifted by enemy team-kills. **Log the site of every Calypso defence round.**","Наша **лучшая карта в защите**. Пока неизвестно, на каких точках мы выиграли эти раунды, так что ни один сетап нами ещё не проверен. Два раунда 30.10 подарили тимкиллы соперника. **Записываем точку в каждом раунде защиты на Calypso.**"]},
  {h:["Core idea","Главная идея"]},
