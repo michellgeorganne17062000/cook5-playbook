@@ -152,6 +152,14 @@ if (fresh.length) {
   }
   for (const n of fresh) sent.add(idOf(n));
 }
+// manual run with "resend latest": send the newest update again to everyone (e.g. it went out before anyone subscribed)
+if (process.env.RESEND_LATEST === "true" && !fresh.length && news.length) {
+  console.log("resending the latest entry");
+  for (const [chat, s] of Object.entries(st.subs)) {
+    await send(st, chat, `<b>${L("head", s.lang)}</b>\n\n` + line(news[0], s.lang), s.lang);
+    await sleep(60);
+  }
+}
 st.sent = [...sent].filter(id => news.some(n => idOf(n) === id)).sort(); // forget entries removed from the app; sorted so the file only changes when something did
 
 const changed = JSON.stringify(st) !== before;

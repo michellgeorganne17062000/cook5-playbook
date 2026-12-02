@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # read /start and /stop; GitHub may run it a few minutes late
   workflow_dispatch:
+    inputs:
+      resend_latest:
+        description: "Send the newest update again to all subscribers"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +32,7 @@ jobs:
       - name: Read messages, send new updates
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          RESEND_LATEST: ${{ inputs.resend_latest }}
         run: node bot/notify.mjs
       - name: Save state
         run: |
