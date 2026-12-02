@@ -98,10 +98,11 @@ const line = (n, lang) => `<b>${esc(lang === "ru" ? n[1] : n[0])}</b> — ${toHt
 
 async function send(st, chat, text, lang) {
   for (let attempt = 0; attempt < 3; attempt++) {
-    try { await tg("sendMessage", { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: button(lang) }); return true; }
+    try { await tg("sendMessage", { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true, ...(lang === null ? {} : { reply_markup: button(lang) }) }); return true; }
     catch (e) {
       if (e.code === 429 && e.retry) { await sleep((e.retry + 1) * 1000); continue; }
-      if (e.code === 403 || e.code === 400) { console.log(`removing ${chat}: ${e.message}`); delete st.subs[chat]; return false; } // blocked the bot / chat gone
+      if (e.code === 403 || /chat not found|user is deactivated/i.test(e.message)) { console.log(`removing ${chat}: ${e.message}`); delete st.subs[chat]; return false; } // blocked the bot / chat gone
+      if (e.code === 400 && attempt === 0 && /button|web_app|reply markup/i.test(e.message)) { console.log(`button rejected (${e.message}), resending without it`); lang = null; continue; }
       console.log(`send to ${chat} failed: ${e.message}`); return false;
     }
   }
@@ -118,12 +119,20 @@ if (!news.length) { console.log("NEWS is empty: data files failed to load, not s
 // first run: everything already in the app counts as sent, so nobody gets the whole history
 if (!Array.isArray(st.sent)) { st.sent = news.map(idOf); console.log("first run: marked existing entries as sent"); }
 
+// 0) diagnostics (no secrets printed): which bot the token belongs to, and whether a webhook would steal updates
+try {
+  const me = await tg("getMe");
+  const wh = await tg("getWebhookInfo");
+  console.log(`bot: @${me.username} (id ${me.id}) · webhook: ${wh.url ? "SET (" + new URL(wh.url).host + ") — getUpdates gets nothing while it is set" : "none"} · pending updates: ${wh.pending_update_count}`);
+} catch (e) { console.log("diagnostics failed:", e.message); }
+
 // 1) incoming messages
 const updates = await tg("getUpdates", { offset: st.offset, timeout: 0, allowed_updates: ["message"] });
 for (const u of updates) {
   st.offset = u.update_id + 1;
   const m = u.message; if (!m || !m.text || m.chat?.type !== "private") continue;
   const chat = String(m.chat.id), cmd = m.text.trim().split(/[\s@]/)[0].toLowerCase();
+  console.log(`message: ${cmd}`);
   const lang = st.subs[chat]?.lang || ((m.from?.language_code || "").startsWith("ru") ? "ru" : "en");
   if (cmd === "/start") { st.subs[chat] = { lang }; await send(st, chat, L("hi", lang), lang); }
   else if (cmd === "/stop") { delete st.subs[chat]; await tg("sendMessage", { chat_id: chat, text: L("bye", lang) }).catch(() => {}); }
