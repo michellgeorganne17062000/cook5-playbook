@@ -3,6 +3,10 @@
    KPI tiles below are copied from each review's executive summary. */
 const REV_MD={};
 const REVIEWS=[
+ {id:"2026-12-04",date:"04.12",kind:"team",title:["Evening 04.12","Вечер 04.12"],
+  line:["5–5 · ranked 5–3 · rounds 24–31 · attack 7/27 · RP up for all five","5–5 · рейтинг 5–3 · раунды 24–31 · атака 7/27 · RP вырос у всех пятерых"],
+  who:["All five in 7 ranked games; Dima, Renat, Roman + 2 randoms on Outback; 4 core + 1 random on Calypso and Villa (unranked)","Все пятеро в 7 рейтинговых играх; Дима, Ренат, Роман + 2 рандома на Outback; 4 из основы + 1 рандом на Calypso и Villa (нерейтинг)"],
+  kpis:[["5–5",["games · ranked 5–3","игры · рейтинг 5–3"]],["43.6%",["rounds 24–31","раунды 24–31"]],["26%",["attack 7/27","атака 7/27"],26,"a"],["61%",["defence 17/28","защита 17/28"],61,"d"]]},
  {id:"2026-12-02",date:"02.12",kind:"team",title:["Evening 02.12","Вечер 02.12"],
   line:["3–3 · ranked 3–2 (all five) · rounds 20–16 · trades 38%","3–3 · рейтинг 3–2 (все пятеро) · раунды 20–16 · размены 38%"],
   who:["All five in ranked (Kafe, Kanal, Clubhouse ×2, Calypso); Dima, Roman and Nikita + 2 randoms on Coastline","Все пятеро в рейтинге (Kafe, Kanal, Clubhouse ×2, Calypso); Дима, Роман и Никита + 2 рандома на Coastline"],
@@ -67,9 +71,9 @@ Object.assign(UI,{
   rev_open:["Open full review","Открыть полный разбор"],
   rev_trend:["Evenings compared","Сравнение вечеров"],
   overview:["Overview","Обзор"], players:["Players","Игроки"], saved:["Saved","Сохранённое"],
-  strats_t:["Strats","Страты"], home:["[COOK5]","[COOK5]"], updated:["updated 2 Dec 2026","обновлено 2 декабря 2026"],
-  k_games:["games 19.10–02.12 (78)","игры 19.10–02.12 (78)"], k_att:["attack rounds (108/240)","раунды атаки (108/240)"],
-  k_def:["defence rounds (133/239)","раунды защиты (133/239)"], k_last:["last evening, 02.12 (ranked 3–2)","последний вечер, 02.12 (рейтинг 3–2)"],
+  strats_t:["Strats","Страты"], home:["[COOK5]","[COOK5]"], updated:["updated 4 Dec 2026","обновлено 4 декабря 2026"],
+  k_games:["games 19.10–04.12 (88)","игры 19.10–04.12 (88)"], k_att:["attack rounds (115/267)","раунды атаки (115/267)"],
+  k_def:["defence rounds (150/267)","раунды защиты (150/267)"], k_last:["last evening, 04.12 (ranked 5–3)","последний вечер, 04.12 (рейтинг 5–3)"],
   open_all:["Open","Открыть"], top5:["Top 5 rules","5 главных правил"], go:["Go to","Перейти"]
 });
 NEWS.unshift(["07 Nov","07 ноя",["New design (same as the HTML playbooks) · Reviews: 30.10, 02.11, 04.11 duo, 06.11 · personal review tab in every profile","Новый дизайн (как в HTML-плейбуках) · Разборы: 30.10, 02.11, дуо 04.11, 06.11 · вкладка «Личный разбор» в каждом профиле"]]);
@@ -78,20 +82,20 @@ NEWS.unshift(["07 Nov","07 ноя",["New design (same as the HTML playbooks) · 
    day is not counted). Targets = rulebook R7 (set after 06.11). cur/target are numbers for the bar; dir "max" = keep below. */
 const GOALS=[
  {lvl:"primary",title:["Trade or don't fight","Размен — или не воюем"],metric:["Deaths traded (proxy)","Разменянные смерти (прокси)"],
-  cur:38,target:35,dir:"min",now:"38%",goal:"≥35%",trend:[["30.10","33%"],["02.11","29%"],["06.11","27%"],["10.11","35%"],["16.11","25%"],["20.11","36%"],["25.11","34%"],["02.12","38%"]],
-  why:["02.12: met, 38% (46 of 122), the first time in a ranked evening with all five. Hold it two evenings in a row. The bigger leak is still the late rounds: 1v2 or worse 0 of 16 again, both overtimes lost.","02.12: выполнено, 38% (46 из 122) — впервые в рейтинговом вечере всей пятёркой. Удержать два вечера подряд. Дыра больше — по-прежнему концовки: 1 на 2 и хуже снова 0 из 16, оба овертайма проиграны."],
+  cur:31,target:35,dir:"min",now:"31%",goal:"≥35%",trend:[["30.10","33%"],["02.11","29%"],["06.11","27%"],["10.11","35%"],["16.11","25%"],["20.11","36%"],["25.11","34%"],["02.12","38%"],["04.12","31%"]],
+  why:["04.12: 31% (62 of 197), down from 38%. In 14 rounds one enemy got 3+ kills and we won none of them; 1v2 or worse 0 of 29.","04.12: 31% (62 из 197), было 38%. В 14 раундах соперник взял 3+ убийства — ни один не выигран; 1 на 2 и хуже — 0 из 29."],
   how:["After the first pick nobody takes the next fight alone: the partner stays within one room (2 s to refrag), the IGL calls **collapse** or **hold**.","После первого фрага никто не берёт следующую дуэль один: напарник в пределах одной комнаты (2 с на размен), IGL зовёт **collapse** или **hold**."],
-  src:"2026-12-02"},
+  src:"2026-12-04"},
  {lvl:"secondary",title:["Attack rounds","Раунды атаки"],metric:["Attack round win","Победы в раундах атаки"],
-  cur:61,target:50,dir:"min",now:"61%",goal:"≥50%",trend:[["30.10","38%"],["02.11","50%"],["06.11","34%"],["10.11","35%"],["16.11","41%"],["20.11","57%"],["25.11","59%"],["02.12","61%"]],
-  why:["02.12: 11/18, and 9/14 in ranked: the third evening in a row above 50%, so the target moves up to 50%. After our opening kill on attack we won 9 of 11. Overtime attack is still 0/3.","02.12: 11/18, в рейтинге 9/14 — третий вечер подряд выше 50%, поэтому цель поднята до 50%. После нашего первого убийства в атаке выиграли 9 из 11. Атака в овертайме — по-прежнему 0/3."],
+  cur:26,target:45,dir:"min",now:"26%",goal:"≥45%",trend:[["30.10","38%"],["02.11","50%"],["06.11","34%"],["10.11","35%"],["16.11","41%"],["20.11","57%"],["25.11","59%"],["02.12","61%"],["04.12","26%"]],
+  why:["04.12: 7/27, the worst evening of the period. We won the opening duel on attack 12 times and then won only 2 of those rounds: after the first pick there is no execute call.","04.12: 7/27 — худший вечер за период. Первую дуэль в атаке выиграли 12 раз, а раунд после этого — лишь 2: после первого фрага нет колла на выход."],
   how:["One named attack plan per map, called in the lobby (Calls sheet: Kafe *South Window*, Chalet *Mezz Clear*). Openings go to Renat and Roman (Dima plays second) with a trade partner; plant by **0:45**.","Один названный план атаки на карту, объявляем в лобби (лист коллов: Kafe *South Window*, Chalet *Mezz Clear*). Первый контакт — Ренат и Роман (Дима вторым) с напарником; плент до **0:45**."],
-  src:"2026-12-02"},
+  src:"2026-12-04"},
  {lvl:"secondary",title:["Defence: first duel","Защита: первая дуэль"],metric:["Defence rounds where we lose the first duel","Раунды защиты с проигранной первой дуэлью"],
-  cur:39,target:45,dir:"max",now:"39%",goal:"≤45%",trend:[["02.11","45%"],["06.11","55%"],["10.11","47%"],["16.11","50%"],["20.11","57%"],["25.11","50%"],["02.12","39%"]],
-  why:["02.12: 7 of 18, met for the first time in six evenings. The leak moved: after winning the first duel on defence we won only 7 of 11 (target 80%), with Calypso R1 and R2 lost back to back.","02.12: 7 из 18 — выполнено впервые за шесть вечеров. Дыра сместилась: после выигранной первой дуэли в защите взяли лишь 7 из 11 (цель 80%), Calypso Р1 и Р2 проиграны подряд."],
+  cur:32,target:45,dir:"max",now:"32%",goal:"≤45%",trend:[["02.11","45%"],["06.11","55%"],["10.11","47%"],["16.11","50%"],["20.11","57%"],["25.11","50%"],["02.12","39%"],["04.12","32%"]],
+  why:["04.12: 9 of 28, met for the second evening running; defence won 17 of 28. After winning the first duel on defence we won 13 of 18 (target 80%).","04.12: 9 из 28 — выполнено второй вечер подряд; защита 17 из 28. После выигранной первой дуэли в защите взяли 13 из 18 (цель 80%)."],
   how:["No first-angle peeks before drone or utility info; after our first pick, **hold** and fall back to site.","Не пикать первый угол без инфы от дрона или гаджетов; после нашего первого фрага — **hold** и отход на точку."],
-  src:"2026-12-02"}
+  src:"2026-12-04"}
 ];
 /* Sanya did not play on 06.11: his last team evening in the reviews is 02.11 (session review 02.11, per-player table). */
 const LAST_SEEN={nikita:{date:"06.11",row:["6","32–34","0.94","3–4","11%"],trend:[1.06,0.97,0.70,1.10,1.00,0.94]}};
@@ -100,7 +104,7 @@ Object.assign(UI,{
   g_now:["now","сейчас"], g_target:["target","цель"], g_how:["How","Как"],
   g_note:["Team evenings only (the 04.11 duo day is not counted; quick-match warm-ups excluded). Targets = rulebook R7. Plus the standing rule: 2 ranked losses in a row = stop.","Только командные вечера (дуо 04.11 и разминочные quick match не считаются). Цели — свод правил R7. Плюс постоянное правило: 2 поражения в рейтинге подряд = стоп."],
   pl_t:["Players","Игроки"], pl_kd:["K/D","K/D"], pl_open:["openings","первые дуэли"], pl_first:["first to die","умер первым"],
-  pl_note:["Last team evening each player played. K/D line = all team evenings 19.10 → 02.12.","Последний командный вечер, который игрок сыграл. Линия K/D — все командные вечера 19.10 → 02.12."]
+  pl_note:["Last team evening each player played. K/D line = all team evenings 19.10 → 04.12.","Последний командный вечер, который игрок сыграл. Линия K/D — все командные вечера 19.10 → 04.12."]
 });
 
 NEWS.unshift(["10 Nov","10 ноя",["Review 10.11: 3–3, defence 63%, trades 35% (goal met) · attack still 35% · player cards and goals updated","Разбор 10.11: 3–3, защита 63%, размены 35% (цель выполнена) · атака всё ещё 35% · карточки игроков и цели обновлены"]]);
@@ -110,3 +114,5 @@ NEWS.unshift(["21 Nov","21 ноя",["Review 20.11: 4–0 (unranked), rounds 18�
 NEWS.unshift(["25 Nov","25 ноя",["Review 25.11: 3–3, ranked 2–1 (Chalet and Bank won) · attack 59% (6/9 in ranked) · late rounds 0 of 16 and both overtimes lost · Roman 36–21, Dima ace on Bank","Разбор 25.11: 3–3, рейтинг 2–1 (выиграны Chalet и Bank) · атака 59% (в рейтинге 6/9) · концовки 0 из 16, оба овертайма проиграны · Роман 36–21, эйс Димы на Bank"]]);
 
 NEWS.unshift(["02 Dec","02 дек",["Review 02.12: 3–3, ranked 3–2 with all five · trades 38% and defence openings 39% (both goals met) · attack 61% · late rounds 0 of 16, both overtimes lost · Nikita 39–25 with an ace on Clubhouse","Разбор 02.12: 3–3, рейтинг 3–2 всей пятёркой · размены 38% и первые дуэли в защите 39% (обе цели выполнены) · атака 61% · концовки 0 из 16, оба овертайма проиграны · Никита 39–25 и эйс на Clubhouse"]]);
+
+NEWS.unshift(["04 Dec","04 дек",["Review 04.12: 5–5, ranked 5–3, RP up for all five · defence 61%, but attack 7/27 (2 of 12 after our opening kill) · late rounds 0 of 29 · Renat 52–39 · Kafe won twice, Kanal won in overtime","Разбор 04.12: 5–5, рейтинг 5–3, RP вырос у всех пятерых · защита 61%, но атака 7/27 (2 из 12 после нашего первого убийства) · концовки 0 из 29 · Ренат 52–39 · Kafe выигран дважды, Kanal — в овертайме"]]);
