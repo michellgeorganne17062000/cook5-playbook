@@ -174,15 +174,15 @@ const PROFILES={
  dima:{nick:"peacedim",alt:"",role:["Flex / IGL","Флекс / IGL"],rank:["2,552 RP (after 04.12, +134; Silver I badge on 02.12)","2 552 RP (после 04.12, +134; значок Silver I на 02.12)"],
   ops:[["Rauora 9/18 (50%)",["Grim 14/35 (backup only) · Blitz 6/9 prov.","Grim 14/35 (только запасной) · Blitz 6/9 предв."],"Kaid / Bandit 9/13 (69%)","Thorn 5/12",["Grim as default · Wamai 1/4","Grim по умолчанию · Wamai 1/4"]]],
   habit:["No first contact before your utility is out. Target: first of the team to die ≤20% (25% on 02.12, 38% on 04.12). On defence, hold a deeper angle until a drone or utility call. On attack, play second behind Renat and Roman for now.","Никакого первого контакта, пока не потрачена утилита. Цель: умирать первым ≤20% (25% 02.12, 38% 04.12). В защите держи более глубокий угол до колла с дрона или утилиты. В атаке пока играй вторым за Ренатом и Романом."],
-  last:[["10","38–46","0.83","9–8","38%"]],lastDate:"04.12",trend:[1.21,0.93,1.18,0.76,1.41,0.57,1.23,0.46,1.00,1.07,1.10,0.83]},
+  last:[["11","43–50","0.86","9–9","38%"]],lastDate:"04.12",trend:[1.21,0.93,1.18,0.76,1.41,0.57,1.23,0.46,1.00,1.07,1.10,0.86]},
  renat:{nick:"rena1ss4nce_",alt:"",role:["Entry / roamer","Энтри / роумер"],rank:["2,552 RP (after 04.12, +134; Silver I badge on 02.12)","2 552 RP (после 04.12, +134; значок Silver I на 02.12)"],
   ops:[["Blackbeard 30/61 (49%)",["Solid Snake 16/32 (situational) · Lion 3/3","Solid Snake 16/32 (ситуативно) · Lion 3/3"],"Azami 14/30 (47%)","Denari 4/7",["Dokkaebi · Sens 0/2 · Ying 0/3","Dokkaebi · Sens 0/2 · Ying 0/3"]]],
   habit:["Snake only 1–2 rounds per match, called in the lobby so Roman takes Blackbeard. You were the bright spot on 06.11 — if you lead openings again, you join the entry pair.","Snake — только 1–2 раунда за матч и объявлять в лобби, чтобы Роман взял Blackbeard. 06.11 ты был лучшим — если снова выиграешь больше всех первых дуэлей, встаёшь в пару открывающих."],
-  last:[["10","52–39","1.33","6–1","11%"]],lastDate:"04.12",trend:[1.54,1.13,1.24,1.63,0.79,1.31,1.20,1.18,1.85,1.32,1.06,1.33]},
+  last:[["11","57–42","1.36","7–2","11%"]],lastDate:"04.12",trend:[1.54,1.13,1.24,1.63,0.79,1.31,1.20,1.18,1.85,1.32,1.06,1.36]},
  roman:{nick:"D8_gRom",alt:"",role:["Trader / shallow roam","Трейдер / ближний роум"],rank:["2,644 RP (after 04.12, +144; Gold V badge on 02.12)","2 644 RP (после 04.12, +144; значок Gold V на 02.12)"],
   ops:[[["Glaz 21/43 (49%) — 6/17 since 30.10, watch it","Glaz 21/43 (49%) — с 30.10 6/17, следить"],["Ace 4/5 · Blackbeard in Snake rounds","Ace 4/5 · Blackbeard в раундах Snake"],"Wamai 6/12 (50%)","Mira 3/3",["**Sledge 5/20 (25%)** · Osa as default · Goyo 0/3","**Sledge 5/20 (25%)** · Osa по умолчанию · Goyo 0/3"]]],
   habit:["On defence, no first-angle peek before info: 6 of your 8 first deaths on 06.11 were on defence. On attack you open with Dima.","В защите не выглядывать на первый угол без информации: 6 из 8 первых смертей 06.11 — в защите. В атаке ты открываешь вместе с Димой."],
-  last:[["10","32–40","0.80","2–4","15%"]],lastDate:"04.12",trend:[1.71,0.93,0.81,0.97,2.18,0.86,1.56,1.27,0.94,1.71,1.47,0.80]},
+  last:[["11","40–42","0.95","2–4","13%"]],lastDate:"04.12",trend:[1.71,0.93,0.81,0.97,2.18,0.86,1.56,1.27,0.94,1.71,1.47,0.95]},
  nikita:{nick:"D8_Mr.White",alt:"",role:["Hard breach / anchor","Хард-брич / анкер"],rank:["2,076 RP (after 04.12, +166; Bronze I badge on 02.12)","2 076 RP (после 04.12, +166; значок Bronze I на 02.12)"],
   ops:[[["Ace / Thermite 6/18 — kept for the role","Ace / Thermite 6/18 — ради роли"],"Kali 4/7 · Ying 3/3","**Bandit 7/8 (88%)**","Fenrir 3/5",["Thatcher 5/14 · Montagne · Hibana + Twitch 0/7 · Kapkan 1/5","Thatcher 5/14 · Montagne · Hibana + Twitch 0/7 · Kapkan 1/5"]]],
   habit:["Your Bandit is our best defender stat — play it every Nighthaven / Lair defence. Call your utility (Villa R1 team-kill).","Твой Bandit — лучшая цифра команды в защите, бери его на каждой защите Nighthaven / Lair. Объявляй утилиту (тимкилл на Villa R1)."],
@@ -190,7 +190,7 @@ const PROFILES={
  sanya:{nick:"D8_StereoSanya",alt:"",role:["Support / anchor / planter","Саппорт / анкер / плантер"],rank:["1,549 RP (after 04.12, +199; Copper II badge on 02.12)","1 549 RP (после 04.12, +199; значок Copper II на 02.12)"],
   ops:[["Fuze 6/9 prov.",["Gridlock 3/6 · Nomad on the Nighthaven plans","Gridlock 3/6 · Nomad в планах Nighthaven"],"**Maestro 7/8**","Castle 1/1 · Kapkan 1/1",["Mute 1/6 · Smoke as default 5/12","Mute 1/6 · Smoke по умолчанию 5/12"]]],
   habit:["Anchor, not first contact (first to die in 37% of rounds on 02.11). Call your utility (team-killed Renat on Coastline R3).","Анкер, а не первый контакт (умирал первым в 37% раундов 02.11). Объявляй утилиту (тимкилл Рената на Coastline R3)."],
-  last:[["8","20–32","0.62","2–2","16%"]],lastDate:"04.12",trend:[0.65,0.55,0.76,0.42,0.63,0.74,0.50,0.64,0.67,0.62],trendDates:["19.10","23.10","26.10","30.10","02.11","10.11","20.11","25.11","02.12","04.12"]}
+  last:[["9","24–34","0.71","2–2","14%"]],lastDate:"04.12",trend:[0.65,0.55,0.76,0.42,0.63,0.74,0.50,0.64,0.67,0.71],trendDates:["19.10","23.10","26.10","30.10","02.11","10.11","20.11","25.11","02.12","04.12"]}
 };
 const EVENINGS=["19.10","23.10","26.10","30.10","02.11","06.11","10.11","16.11","20.11","25.11","02.12","04.12"];
 NEWS.unshift(["07 Nov","07 ноя",["[COOK5] Playbook: rulebook (7 sections), Kafe defence for all 4 sites, player profiles","[COOK5] Плейбук: свод правил (7 разделов), защита Kafe на все 4 точки, профили игроков"]]);
