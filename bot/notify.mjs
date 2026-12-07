@@ -93,7 +93,10 @@ const T = {
          "/start — подписаться на обновления\n/stop — отписаться\n/lang — English / Русский\n/latest — 3 последних обновления"],
 };
 const L = (k, lang) => T[k][lang === "ru" ? 1 : 0];
-const button = lang => ({ inline_keyboard: [[{ text: L("open", lang), web_app: { url: APP_URL } }]] });
+// Open the app at a versioned URL (?v=<current version>) so Telegram's webview can't show a cached old page.
+const APP_VER = (() => { try { return (fs.readFileSync(path.join(ROOT, "version.json"), "utf8").match(/"v"\s*:\s*"([0-9a-z]+)"/) || [])[1] || ""; } catch (e) { return ""; } })();
+const OPEN_URL = APP_VER ? APP_URL + (APP_URL.includes("?") ? "&" : "?") + "v=" + APP_VER : APP_URL;
+const button = lang => ({ inline_keyboard: [[{ text: L("open", lang), web_app: { url: OPEN_URL } }]] });
 const line = (n, lang) => `<b>${esc(lang === "ru" ? n[1] : n[0])}</b> — ${toHtml(txt(n[2], lang))}`;
 
 async function send(st, chat, text, lang) {
